@@ -1,0 +1,40 @@
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/*/data.json
+.obsidian/themes/
+.obsidian/appearance.json  # personal
+.obsidian/hotkeys.json
+.obsidian/core-plugins.json
+.obsidian/community-plugins.json
+.obsidian/app.json  # sometimes personal
+
+# Trash and temporary
+.trash/
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / exports
+*.log
+export/
+backups/
+
+# Editor
+.vscode/
+.idea/
+
+# If you ever add scripts or data
+node_modules/
+__pycache__/
+*.pyc
+
+# Personal trading journals or sensitive data (optional)
+Journal/
+Private/
+*.key
+secrets.*
