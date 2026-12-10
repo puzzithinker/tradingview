@@ -37,12 +37,17 @@ app = Flask(__name__)
 
 @app.route('/tv-webhook', methods=['POST'])
 def tv_hook():
-    data = request.json or request.data.decode()
+    if request.is_json:
+        data = request.get_json()
+    else:
+        data = request.get_data(as_text=True)
     print("Received:", data)
     # Validate passphrase if used
     # Execute logic: place order, notify Telegram, etc.
     return '', 200
 ```
+
+Check `request.is_json` before parsing: in Flask 2.3 and later, accessing `request.json` on a non-JSON request raises HTTP 415, so an `or` fallback is never reached. This branch preserves JSON values such as `false` and `null`, while malformed JSON labelled `application/json` still returns HTTP 400. See the [Flask request API](https://flask.palletsprojects.com/en/stable/api/#flask.Request.get_json).
 
 ## Security
 - Never put credentials in the message body.
